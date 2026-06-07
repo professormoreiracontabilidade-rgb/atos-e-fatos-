@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atos e Fatos Contábeis</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#081f3a;
+  color:white;
+}
+
+.container{
+  max-width:480px;
+  margin:auto;
+  min-height:100vh;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.card{
+  background:white;
+  color:#111;
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.4);
+  min-height:72vh;
+}
+
+h1{
+  font-size:30px;
+  text-align:center;
+  color:#082b55;
+  margin-top:0;
+}
+
+h2{
+  font-size:26px;
+  color:#0b3d75;
+}
+
+p, li{
+  font-size:21px;
+  line-height:1.5;
+}
+
+.destaque{
+  background:#fff3cd;
+  border-left:8px solid #ff9800;
+  padding:14px;
+  border-radius:12px;
+  font-size:21px;
+  margin:15px 0;
+}
+
+.exemplo{
+  background:#e8f5e9;
+  border-left:8px solid #2e7d32;
+  padding:14px;
+  border-radius:12px;
+  font-size:21px;
+  margin:15px 0;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  font-size:18px;
+}
+
+th{
+  background:#0b3d75;
+  color:white;
+}
+
+td, th{
+  border:1px solid #999;
+  padding:8px;
+  text-align:left;
+}
+
+.total{
+  font-weight:bold;
+  background:#f1f1f1;
+}
+
+.botoes{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+
+button{
+  flex:1;
+  border:none;
+  border-radius:16px;
+  padding:16px 8px;
+  font-size:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.voltar{
+  background:#ffca28;
+}
+
+.avancar{
+  background:#43a047;
+  color:white;
+}
+
+.reiniciar{
+  background:#d32f2f;
+  color:white;
+}
+
+.contador{
+  text-align:center;
+  margin:10px;
+  font-size:18px;
+  color:#fff;
+}
+
+.rodape{
+  text-align:center;
+  font-size:16px;
+  margin-top:10px;
+  color:#cfd8dc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="contador" id="contador"></div>
+
+<div class="card" id="tela"></div>
+
+<div class="botoes">
+  <button class="voltar" onclick="voltar()">⬅ Voltar</button>
+  <button class="reiniciar" onclick="reiniciar()">🔄 Reiniciar</button>
+  <button class="avancar" onclick="avancar()">Avançar ➡</button>
+</div>
+
+<div class="rodape">
+Curso de Contabilidade Professor Moreira<br>
+WhatsApp: (61) 98532-3574
+</div>
+
+</div>
+
+<script>
+const telas = [
+
+`
+<h1>📚 ATOS E FATOS CONTÁBEIS</h1>
+<p>O patrimônio de uma entidade está sempre mudando.</p>
+<p>Essas mudanças acontecem por causa das decisões dos administradores.</p>
+<div class="destaque">
+Na Contabilidade, esses acontecimentos podem ser classificados em:
+<br><br>
+✅ Atos Administrativos<br>
+✅ Fatos Contábeis
+</div>
+`,
+
+`
+<h2>1️⃣ Atos Administrativos</h2>
+<p>São acontecimentos que ocorrem na empresa, mas ainda não alteram imediatamente o patrimônio.</p>
+<div class="destaque">
+Eles representam uma promessa, um compromisso ou uma expectativa futura.
+</div>
+<p><strong>Exemplos:</strong></p>
+<ul>
+<li>Assinatura de contrato de aluguel.</li>
+<li>Contratação de funcionário.</li>
+<li>Assinatura de contrato de financiamento ainda não liberado.</li>
+<li>Concessão de aval ou fiança.</li>
+</ul>
+`,
+
+`
+<h2>2️⃣ Fatos Contábeis</h2>
+<p>São acontecimentos que alteram efetivamente o patrimônio da entidade.</p>
+<div class="exemplo">
+Todo fato contábil deve ser registrado pela Contabilidade.
+</div>
+<p><strong>Exemplos:</strong></p>
+<ul>
+<li>Compra de mercadorias.</li>
+<li>Venda de produtos.</li>
+<li>Pagamento de fornecedores.</li>
+<li>Recebimento de clientes.</li>
+<li>Contratação de empréstimo.</li>
+</ul>
+`,
+
+`
+<h2>3️⃣ Balanços Sucessivos</h2>
+<p>Agora vamos acompanhar a evolução do patrimônio de uma empresa.</p>
+<p>A cada operação, será apresentado um novo Balanço Patrimonial.</p>
+<div class="destaque">
+Esse método ajuda o aluno a enxergar a lógica da Contabilidade.
+</div>
+`,
+
+`
+<h2>1ª Operação</h2>
+<p>Os sócios constituem a empresa:</p>
+<h2>TECNOCONTÁBIL S/A</h2>
+<p>Capital Social integralizado:</p>
+<div class="destaque">
+R$ 300.000
+</div>
+<p>Composição:</p>
+<ul>
+<li>R$ 180.000 em dinheiro.</li>
+<li>R$ 80.000 em veículos.</li>
+<li>R$ 40.000 em equipamentos.</li>
+</ul>
+`,
+
+`
+<h2>Balanço Inicial</h2>
+<table>
+<tr><th>ATIVO</th><th>Valor</th></tr>
+<tr><td>Caixa</td><td>180.000</td></tr>
+<tr><td>Veículos</td><td>80.000</td></tr>
+<tr><td>Equipamentos</td><td>40.000</td></tr>
+<tr class="total"><td>Total</td><td>300.000</td></tr>
+</table>
+
+<table>
+<tr><th>PATRIMÔNIO LÍQUIDO</th><th>Valor</th></tr>
+<tr><td>Capital Social</td><td>300.000</td></tr>
+<tr class="total"><td>Total</td><td>300.000</td></tr>
+</table>
+`,
+
+`
+<h2>Explicação</h2>
+<p>O Capital Social é a origem dos recursos.</p>
+<p>Esses recursos foram aplicados no Ativo:</p>
+<ul>
+<li>Caixa;</li>
+<li>Veículos;</li>
+<li>Equipamentos.</li>
+</ul>
+<div class="destaque">
+Ativo = Passivo + Patrimônio Líquido
+</div>
+`,
+
+`
+<h2>2ª Operação</h2>
+<p>A empresa compra um imóvel comercial para instalar sua sede.</p>
+<div class="destaque">
+Valor do imóvel: R$ 120.000
+</div>
+<p>Pagamento realizado à vista.</p>
+`,
+
+`
+<h2>Análise da 2ª Operação</h2>
+<p>Antes a empresa tinha R$ 180.000 no Caixa.</p>
+<p>Como pagou R$ 120.000 à vista:</p>
+<div class="exemplo">
+180.000 - 120.000 = 60.000
+</div>
+<p>O Caixa diminui, mas surge a conta Imóveis.</p>
+`,
+
+`
+<h2>Balanço Após a Compra do Imóvel</h2>
+<table>
+<tr><th>ATIVO</th><th>Valor</th></tr>
+<tr><td>Caixa</td><td>60.000</td></tr>
+<tr><td>Imóveis</td><td>120.000</td></tr>
+<tr><td>Veículos</td><td>80.000</td></tr>
+<tr><td>Equipamentos</td><td>40.000</td></tr>
+<tr class="total"><td>Total</td><td>300.000</td></tr>
+</table>
+
+<table>
+<tr><th>PL</th><th>Valor</th></tr>
+<tr><td>Capital Social</td><td>300.000</td></tr>
+<tr class="total"><td>Total</td><td>300.000</td></tr>
+</table>
+`,
+
+`
+<h2>Conclusão</h2>
+<p>Essa operação não alterou o Patrimônio Líquido.</p>
+<div class="destaque">
+Houve apenas troca entre contas do Ativo:
+<br><br>
+Saiu dinheiro do Caixa e entrou Imóvel.
+</div>
+`,
+
+`
+<h2>3ª Operação</h2>
+<p>A empresa compra mercadorias para revenda.</p>
+<div class="destaque">
+Valor: R$ 90.000
+</div>
+<p>A compra foi feita totalmente a prazo.</p>
+`,
+
+`
+<h2>Análise da 3ª Operação</h2>
+<p>Como a compra foi a prazo, o Caixa não muda.</p>
+<p>Mas acontecem duas alterações:</p>
+<ul>
+<li>O Ativo aumenta com Estoques.</li>
+<li>O Passivo aumenta com Fornecedores.</li>
+</ul>
+<div class="exemplo">
+Estoques: + R$ 90.000<br>
+Fornecedores: + R$ 90.000
+</div>
+`,
+
+`
+<h2>Balanço Após Compra a Prazo</h2>
+<table>
+<tr><th>ATIVO</th><th>Valor</th></tr>
+<tr><td>Caixa</td><td>60.000</td></tr>
+<tr><td>Estoques</td><td>90.000</td></tr>
+<tr><td>Imóveis</td><td>120.000</td></tr>
+<tr><td>Veículos</td><td>80.000</td></tr>
+<tr><td>Equipamentos</td><td>40.000</td></tr>
+<tr class="total"><td>Total</td><td>390.000</td></tr>
+</table>
+
+<table>
+<tr><th>PASSIVO + PL</th><th>Valor</th></tr>
+<tr><td>Fornecedores</td><td>90.000</td></tr>
+<tr><td>Capital Social</td><td>300.000</td></tr>
+<tr class="total"><td>Total</td><td>390.000</td></tr>
+</table>
+`,
+
+`
+<h2>Conclusão</h2>
+<p>A empresa recebeu mercadorias, mas ainda não pagou.</p>
+<div class="destaque">
+A dívida com fornecedores foi a origem do recurso.
+</div>
+<p>Esse recurso foi aplicado nos estoques.</p>
+`,
+
+`
+<h2>4ª Operação</h2>
+<p>A empresa compra computadores, impressoras e servidores.</p>
+<div class="destaque">
+Valor: R$ 25.000
+</div>
+<p>Pagamento à vista.</p>
+`,
+
+`
+<h2>Análise da 4ª Operação</h2>
+<p>O Caixa diminui:</p>
+<div class="exemplo">
+60.000 - 25.000 = 35.000
+</div>
+<p>Os equipamentos aumentam:</p>
+<div class="exemplo">
+40.000 + 25.000 = 65.000
+</div>
+`,
+
+`
+<h2>Balanço Após Compra de Equipamentos</h2>
+<table>
+<tr><th>ATIVO</th><th>Valor</th></tr>
+<tr><td>Caixa</td><td>35.000</td></tr>
+<tr><td>Estoques</td><td>90.000</td></tr>
+<tr><td>Imóveis</td><td>120.000</td></tr>
+<tr><td>Veículos</td><td>80.000</td></tr>
+<tr><td>Equipamentos</td><td>65.000</td></tr>
+<tr class="total"><td>Total</td><td>390.000</td></tr>
+</table>
+
+<table>
+<tr><th>PASSIVO + PL</th><th>Valor</th></tr>
+<tr><td>Fornecedores</td><td>90.000</td></tr>
+<tr><td>Capital Social</td><td>300.000</td></tr>
+<tr class="total"><td>Total</td><td>390.000</td></tr>
+</table>
+`,
+
+`
+<h2>5ª Operação</h2>
+<p>A empresa vende parte do imóvel.</p>
+<p>Valor contábil da parte vendida:</p>
+<div class="destaque">R$ 50.000</div>
+<p>Valor de venda:</p>
+<div class="destaque">R$ 75.000</div>
+<p>A venda foi a prazo.</p>
+`,
+
+`
+<h2>Análise da Venda</h2>
+<p>A empresa entrega um bem que valia R$ 50.000.</p>
+<p>Mas passa a ter direito de receber R$ 75.000.</p>
+<div class="exemplo">
+75.000 - 50.000 = 25.000
+</div>
+<p>Logo, houve lucro de R$ 25.000.</p>
+`,
+
+`
+<h2>Efeito no Patrimônio</h2>
+<p>O lucro aumenta o Patrimônio Líquido.</p>
+<div class="destaque">
+Lucros Acumulados: R$ 25.000
+</div>
+<p>Também surge um direito:</p>
+<div class="exemplo">
+Títulos a Receber: R$ 75.000
+</div>
+`,
+
+`
+<h2>Balanço Após a Venda</h2>
+<table>
+<tr><th>ATIVO</th><th>Valor</th></tr>
+<tr><td>Caixa</td><td>35.000</td></tr>
+<tr><td>Títulos a Receber</td><td>75.000</td></tr>
+<tr><td>Estoques</td><td>90.000</td></tr>
+<tr><td>Imóveis</td><td>70.000</td></tr>
+<tr><td>Veículos</td><td>80.000</td></tr>
+<tr><td>Equipamentos</td><td>65.000</td></tr>
+<tr class="total"><td>Total</td><td>415.000</td></tr>
+</table>
+
+<table>
+<tr><th>PASSIVO + PL</th><th>Valor</th></tr>
+<tr><td>Fornecedores</td><td>90.000</td></tr>
+<tr><td>Capital Social</td><td>300.000</td></tr>
+<tr><td>Lucros Acumulados</td><td>25.000</td></tr>
+<tr class="total"><td>Total</td><td>415.000</td></tr>
+</table>
+`,
+
+`
+<h2>6ª Operação</h2>
+<p>A empresa paga parte da dívida com fornecedores.</p>
+<div class="destaque">
+Pagamento: R$ 40.000
+</div>
+<p>Essa operação reduz o Caixa e também reduz a obrigação.</p>
+`,
+
+`
+<h2>Análise da 6ª Operação</h2>
+<p>Caixa:</p>
+<div class="exemplo">
+35.000 - 40.000 = -5.000
+</div>
+<p>Como o Caixa não é suficiente, o exemplo pode considerar uso de conta bancária com limite ou recebimento anterior.</p>
+<div class="destaque">
+Para facilitar o estudo, vamos considerar que a empresa possuía saldo bancário disponível.
+</div>
+`,
+
+`
+<h2>Fornecedores</h2>
+<p>A dívida com fornecedores era de R$ 90.000.</p>
+<p>Com o pagamento de R$ 40.000:</p>
+<div class="exemplo">
+90.000 - 40.000 = 50.000
+</div>
+<p>Saldo de Fornecedores: R$ 50.000.</p>
+`,
+
+`
+<h2>7ª Operação</h2>
+<p>A empresa recebe parte da venda do imóvel.</p>
+<div class="destaque">
+Valor recebido: R$ 45.000
+</div>
+<p>Esse valor entra no Caixa/Bancos e reduz Títulos a Receber.</p>
+`,
+
+`
+<h2>Análise da 7ª Operação</h2>
+<p>Títulos a Receber antes:</p>
+<div class="exemplo">R$ 75.000</div>
+<p>Recebimento:</p>
+<div class="exemplo">R$ 45.000</div>
+<p>Saldo a receber:</p>
+<div class="exemplo">
+75.000 - 45.000 = 30.000
+</div>
+`,
+
+`
+<h2>Resumo Final</h2>
+<p>Ao estudar balanços sucessivos, o aluno percebe que cada operação altera alguma conta.</p>
+<div class="destaque">
+A regra principal é:
+<br><br>
+Todo recurso tem uma origem e uma aplicação.
+</div>
+<p>A Contabilidade registra exatamente esse caminho.</p>
+`,
+
+`
+<h1>🏆 Parabéns!</h1>
+<p>Você concluiu a revisão sobre Atos, Fatos Contábeis e Balanços Sucessivos.</p>
+<div class="exemplo">
+Contabilidade se aprende com repetição, exemplos e raciocínio.
+</div>
+<p>Agora volte e refaça as telas para fixar ainda mais.</p>
+`
+
+];
+
+let atual = 0;
+
+function mostrarTela(){
+  document.getElementById("tela").innerHTML = telas[atual];
+  document.getElementById("contador").innerHTML = 
+  "Tela " + (atual + 1) + " de " + telas.length;
+}
+
+function avancar(){
+  if(atual < telas.length - 1){
+    atual++;
+    mostrarTela();
+  }
+}
+
+function voltar(){
+  if(atual > 0){
+    atual--;
+    mostrarTela();
+  }
+}
+
+function reiniciar(){
+  atual = 0;
+  mostrarTela();
+}
+
+mostrarTela();
+</script>
+
+</body>
+</html>
